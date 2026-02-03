@@ -1,0 +1,7 @@
+<svg width="600" height="80" viewBox="0 0 600 80" xmlns="http://www.w3.org/2000/svg">
+  <path d="M20 40 C 160 10, 320 70, 580 40"
+        stroke="#b89b5e"
+        stroke-width="2"
+        fill="none"
+        stroke-dasharray="6 6"/>
+</svg>

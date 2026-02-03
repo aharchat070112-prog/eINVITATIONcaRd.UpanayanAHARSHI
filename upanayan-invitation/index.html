@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Upanayanam Invitation</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Google Fonts -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Poppins:wght@300;400;500&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- GSAP + ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <style>
+    /* ---------- HERO ---------- */
+    #hero h1 span.name {
+      position: relative;
+      display: inline-block;
+      padding-bottom: 0.35rem;
+    }
+
+    #hero h1 span.name::after {
+      content: "";
+      position: absolute;
+      left: -10%;
+      bottom: 0;
+      width: 120%;
+      height: 2px;
+      background: var(--gold);
+      border-radius: 2px;
+    }
+
+    :root {
+      --bg-main: #faf8f4;
+      --ink: #2b2b2b;
+      --gold: #b89b5e;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Poppins", sans-serif;
+      background: var(--bg-main);
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    section {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 4rem 1rem;
+      padding-bottom: 150px;
+    }
+
+    .container {
+      max-width: 1100px;
+      width: 100%;
+      margin: auto;
+      text-align: center;
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: "Playfair Display", serif;
+      letter-spacing: 0.04em;
+    }
+
+    h1 {
+      font-size: clamp(2.2rem, 5vw, 3.5rem);
+      margin-bottom: 1rem;
+    }
+
+    h2 {
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      margin-bottom: 1rem;
+    }
+
+    p {
+      font-size: 1.05rem;
+      line-height: 1.7;
+      opacity: 0.9;
+    }
+
+    .gold {
+      color: var(--gold);
+    }
+
+    /* ---------- BACKGROUND LAYERS ---------- */
+    .bg-soft {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        circle at 50% 20%,
+        #fff7df 0%,
+        #faf8f4 55%,
+        #f3efe6 100%
+      );
+      z-index: -2;
+    }
+
+    .grain {
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    /* ---------- INFO SECTION ---------- */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+      text-align: left;
+    }
+
+    .info-card {
+      background: rgba(255, 255, 255, 0.65);
+      backdrop-filter: blur(8px);
+      border-radius: 18px;
+      padding: 1.8rem 1.8rem 2rem;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.06);
+    }
+
+    .info-card h3 {
+      margin-bottom: 0.6rem;
+      color: var(--gold);
+    }
+
+    iframe.map {
+      width: 100%;
+      height: 220px;
+      border-radius: 14px;
+      border: none;
+      margin-top: 0.8rem;
+    }
+
+    /* ---------- SHLOKA ---------- */
+    .shloka {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(1.1rem, 2.4vw, 1.5rem);
+      line-height: 1.8;
+      margin-bottom: 2rem;
+    }
+
+    .shloka-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      max-width: 900px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .shloka {
+      font-size: 20px;
+      line-height: 1.8;
+      color: #222;
+    }
+
+    .sanskrit {
+      font-family: "Noto Serif Devanagari", serif;
+    }
+
+    .bengali {
+      font-family: "Noto Serif Bengali", serif;
+      opacity: 0.9;
+    }
+
+    @media (max-width: 768px) {
+      .shloka-wrapper {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+    }
+
+    /* ---------- CENTER IMAGE BETWEEN SHLOKA & TEXT ---------- */
+    .center-image {
+      width: min(70vw, 260px);
+      margin: 2rem auto;
+      display: block;
+      opacity: 0.95;
+    }
+
+    /* ---------- AUDIO ---------- */
+    .audio-control {
+      position: fixed;
+      right: 1rem;
+      bottom: 1rem;
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(10px);
+      border-radius: 999px;
+      padding: 0.6rem 1rem;
+      font-size: 0.85rem;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+      z-index: 50;
+    }
+
+    /* ---------- FADE HELPERS ---------- */
+    .fade {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+
+    .life-journey {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 4rem;
+      margin-top: 3.5rem;
+      overflow: hidden;
+    }
+
+    .life-journey {
+      display: flex;
+      align-items: center;
+      gap: 48px;
+    }
+
+    .life-journey .stage {
+      width: 110px;
+      opacity: 0;
+      transform: translateX(-40px);
+      transition: all 0.9s ease-out;
+    }
+
+    .life-journey .stage.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .life-journey .stage img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .life-journey .highlight {
+      filter: drop-shadow(0 0 18px rgba(184, 155, 94, 0.8));
+    }
+
+    .life-journey .future {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      box-shadow: 0 0 30px rgba(184, 155, 94, 0.4);
+    }
+
+    .thread-line {
+      position: absolute;
+      width: 70%;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .thread-stage {
+      position: relative;
+    }
+
+    .knot {
+      position: absolute;
+      width: 30px;
+      bottom: 10px;
+      right: 10px;
+      opacity: 0;
+      transform: scale(0.4) rotate(-20deg);
+    }
+
+    @media (max-width: 768px) {
+      .life-journey {
+        flex-direction: column;
+        gap: 3rem;
+      }
+
+      .life-journey .thread-stage.visible {
+        transform: translateX(0) scale(1.05);
+      }
+
+      .life-journey .thread-stage {
+        width: 200px;
+      }
+
+      .life-journey .thread-stage img {
+        width: 100%;
+        transform: scale(1.08);
+      }
+
+      .life-journey .thread-stage {
+        margin-top: 12px;
+      }
+
+      .life-journey .thread-stage {
+        transform: translateX(-40px) scale(1.35);
+      }
+
+      .life-journey .thread-stage.visible {
+        transform: translateX(0) scale(1.35);
+      }
+    }
+@media (max-width: 768px) {
+  .life-journey img.stage {
+    width: 190px;
+  }
+
+  .life-journey .stage img {
+    width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .thread-line {
+    display: block !important;
+    width: 380px;              /* VERY BIG = very visible */
+    transform: rotate(90deg);
+    transform-origin: center;
+    margin: 2.5rem auto;
+    opacity: 1;
+    filter: drop-shadow(0 0 10px rgba(184,155,94,0.6));
+  }
+}
+
+  </style>
+</head>
+
+<body>
+
+  <!-- ===== Background Music ===== -->
+  <audio id="bgm" loop preload="auto">
+    <source src="assets/audio/gayatri-mantra.mp3" type="audio/mpeg" />
+  </audio>
+
+  <div class="audio-control" id="audioBtn">🔊 Music On</div>
+
+  <!-- ========================================================= HERO — GREETING ========================================================== -->
+  <section id="hero">
+    <div class="bg-soft"></div>
+    <div class="grain"></div>
+
+    <div class="container">
+      <h1>
+        Pranam <span class="name" id="userName">Guest</span>
+      </h1>
+
+      <p>You are warmly invited to a sacred journey of life, tradition, and blessings.</p>
+
+      <div class="life-journey">
+        <img src="assets/image/thread-line.svg" class="thread-line" />
+        <img src="assets/image/infant.png" class="stage" />
+        <img src="assets/image/first-rice.png" class="stage" />
+
+        <div class="stage thread-stage">
+          <img
+            src="assets/image/thread-ceremony.png"
+            alt="Thread Ceremony"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= EVENT INFORMATION ========================================================== -->
+  <section id="info">
+    <div class="bg-soft"></div>
+    <div class="grain"></div>
+
+    <div class="container">
+      <h2 class="fade">Upanayanam Ceremony</h2>
+      <p class="fade">We request your gracious presence with family.</p>
+
+      <div class="info-grid">
+        <div class="info-card fade">
+          <h3>Date & Time</h3>
+          <p>
+            Ceremony: Sunday, 8th March 2026 — Morning<br /><br />
+            Reception: Monday, 9th March 2026 — Evening
+          </p>
+        </div>
+
+        <div class="info-card fade">
+          <h3>Venue</h3>
+          <p>
+            Banhi Club<br />
+            1/71, Naktala,<br />
+            Kolkata — 700047
+          </p>
+
+          <iframe
+            class="map"
+            loading="lazy"
+            allowfullscreen
+            referrerpolicy="no-referrer-when-downgrade"
+            src="https://www.google.com/maps?q=Banhi+Club,+Naktala,+Kolkata&output=embed">
+          </iframe>
+        </div>
+
+        <div class="info-card fade">
+          <h3>Family</h3>
+          <p>
+            Paternal Grandfather: Mr. Ardhendu Chatterjee<br />
+            Paternal Grandmother: Late Krishna Chatterjee<br />
+            Maternal Grandfather: Late Aditya Kumar Banerjee<br />
+	    Maternal Grandmother: Mrs. Sarbani Banerjee<br />
+            Father: Mr. Pritish Kumar Chatterjee<br />
+            Mother: Mrs. Swarupa Chatterjee
+          </p>
+        </div>
+
+        <div class="info-card fade">
+          <h3>Contact</h3>
+          <p>
+            📞 9836297968<br />
+            📞 9831649912<br />
+            📞 9433315084
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= FINAL SHLOKA + BOW ========================================================== -->
+  <section id="final">
+    <div class="bg-soft"></div>
+    <div class="grain"></div>
+
+    <div class="container">
+      <div class="shloka-wrapper fade">
+        <div class="shloka sanskrit">
+          ॐ नमो भगवते वासुदेवाय<br />
+          नमो ब्रह्मण्य देवाय गो ब्राह्मण हिताय च ।<br />
+          जगद्धिताय कृष्णाय गोविन्दाय नमो नमः ॥
+        </div>
+
+        <div class="shloka bengali">
+          ॐ নমো ভগবতে বাসুদেবায়<br />
+          ব্রহ্মণ্য দেব, গো ও ব্রাহ্মণের হিতকারীকে নমস্কার।<br />
+          জগতের কল্যাণকারী শ্রীকৃষ্ণ, গোবিন্দকে বারংবার প্রণাম।
+        </div>
+      </div>
+
+      <img
+        src="assets\image\bowing-removebg-preview.png"
+        alt="Sacred illustration"
+        class="center-image fade"
+      />
+
+      <p class="fade">
+        With folded hands, we seek your blessings and presence.
+      </p>
+    </div>
+  </section>
+
+  <!-- ========================================================= JAVASCRIPT — SCROLL ANIMATION ENGINE ========================================================== -->
+  <script>
+    // ----------------------
+    // 1. PERSONAL NAME LOGIC
+    // ----------------------
+    const params = new URLSearchParams(window.location.search);
+    const name = params.get("name");
+    if (name) document.getElementById("userName").textContent = name;
+
+    // ----------------------
+    // 2. BACKGROUND MUSIC
+    // ----------------------
+    const audio = document.getElementById("bgm");
+
+// --- AUTO AUDIO UNLOCK (ADDED) ---
+
+function unlockAudioOnce() {
+  audio.volume = audio.volume || 0.4;
+  audio.play().catch(() => {});
+  document.removeEventListener("click", unlockAudioOnce);
+  document.removeEventListener("touchstart", unlockAudioOnce);
+}
+
+document.addEventListener("click", unlockAudioOnce);
+document.addEventListener("touchstart", unlockAudioOnce);
+
+    const audioBtn = document.getElementById("audioBtn");
+    let playing = false;
+
+    audioBtn.addEventListener("click", async () => {
+      if (!playing) {
+        try {
+          await audio.play();
+          playing = true;
+          audioBtn.textContent = "🔈 Music On";
+        } catch (e) {
+          alert("Tap again to enable audio.");
+        }
+      } else {
+        audio.pause();
+        playing = false;
+        audioBtn.textContent = "🔊 Music Off";
+      }
+    });
+
+    // ----------------------
+    // 3. GSAP SETUP
+    // ----------------------
+    gsap.registerPlugin(ScrollTrigger);
+
+gsap.set(".thread-stage", {
+  opacity: 0,
+  y: -80
+});
+
+
+    gsap.utils.toArray(".fade").forEach(el => {
+      gsap.fromTo(
+        el,
+        { opacity: 0, y: 30 },
+        {
+          opacity: 1,
+          y: 0,
+          ease: "power2.out",
+          scrollTrigger: {
+            trigger: el,
+            start: "top 85%",
+            end: "top 45%",
+            scrub: true
+          }
+        }
+      );
+    });
+
+    // ----------------------
+    // 4. SKETCH DRAWING ANIMATION
+    // ----------------------
+    document.querySelectorAll("svg.sketch").forEach(svg => {
+      const paths = svg.querySelectorAll("path, circle");
+
+      paths.forEach(p => {
+        const length = p.getTotalLength ? p.getTotalLength() : 200;
+        p.style.strokeDasharray = length;
+        p.style.strokeDashoffset = length;
+      });
+
+      gsap.to(paths, {
+        strokeDashoffset: 0,
+        duration: 1.4,
+        ease: "power2.out",
+        stagger: 0.15,
+        scrollTrigger: {
+          trigger: svg,
+          start: "top 75%",
+          end: "bottom 60%",
+          scrub: true
+        }
+      });
+    });
+
+    // ----------------------
+    // 5. HERO ENTRANCE
+    // ----------------------
+    gsap.fromTo(
+      "#hero .container",
+      { opacity: 0, y: 40 },
+      { opacity: 1, y: 0, duration: 1.4, ease: "power3.out" }
+    );
+
+    gsap.to(".life-journey .stage", {
+      opacity: 1,
+      x: 0,
+      stagger: 0.35,
+      ease: "power2.out",
+      scrollTrigger: {
+        trigger: ".life-journey",
+        start: "top 75%",
+        end: "bottom 45%",
+        scrub: true
+      }
+    });
+
+const isMobile = window.matchMedia("(max-width: 768px)").matches;
+
+gsap.set(".life-journey .stage", {
+  x: isMobile ? 0 : -40,
+  y: isMobile ? 40 : 0
+});
+
+
+gsap.to(".life-journey .stage", {
+  opacity: 1,
+  x: isMobile ? 0 : 0,
+  y: isMobile ? 0 : 0,
+  stagger: 0.35,
+  ease: "power2.out",
+  scrollTrigger: {
+    trigger: ".life-journey",
+    start: "top 75%",
+    end: "bottom 45%",
+    scrub: true
+  }
+});
+
+/* Mobile: thread ceremony animation (top → down) */
+if (window.matchMedia("(max-width: 768px)").matches) {
+
+  gsap.set(".thread-stage", {
+    y: -80,
+    opacity: 0
+  });
+
+}
+
+    gsap.to(".thread-line", {
+      opacity: 1,
+      scrollTrigger: {
+        trigger: ".life-journey",
+        start: "top 80%",
+        end: "top 55%",
+        scrub: true
+      }
+    });
+
+    gsap.to(".knot", {
+      opacity: 1,
+      scale: 1,
+      rotate: 0,
+      ease: "elastic.out(1, 0.5)",
+      scrollTrigger: {
+        trigger: ".thread-stage",
+        start: "top 70%"
+      }
+    });
+
+    ScrollTrigger.create({
+      trigger: ".thread-stage",
+      start: "top 65%",
+      once: true,
+      onEnter: () => {
+        const bell = document.getElementById("bell");
+        bell.volume = 0.15;
+        bell.play();
+      }
+    });
+
+
+/* =========================================================
+   SAFE AUDIO AUTOPLAY PATCH (ADD ONLY)
+   ========================================================= */
+
+(function () {
+  const audio = document.getElementById("bgm");
+  const audioBtn = document.getElementById("audioBtn");
+
+  if (!audio || !audioBtn) return;
+
+  let unlocked = false;
+
+  function unlockAudio(e) {
+    if (unlocked) return;
+
+    audio.volume = 0.4;
+
+    audio.play().then(() => {
+      unlocked = true;
+      audioBtn.textContent = "🔈 Music On";
+    }).catch(() => {});
+
+    // Important: do NOT stop propagation (GSAP relies on it)
+  }
+
+  // First real user gesture unlocks audio
+  document.addEventListener("click", unlockAudio, { passive: true });
+  document.addEventListener("touchstart", unlockAudio, { passive: true });
+})();
+
+
+  </script>
+
+  <audio id="bell" src="assets/audio/bell.mp3" preload="auto"></audio>
+
+</body>
+</html>
